@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+*.json
+!manifest.json
+.env
+.env.local

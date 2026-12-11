@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khuakhua Financial Insights | Bản Tin Tài Chính & Quản Trị Dòng Tiền</title>
+  <meta name="description" content="Cập nhật biến động tài chính Việt Nam & Thế giới kèm biểu đồ trực quan. Phát triển bởi Khuakhua - Liên hệ chuyên gia Trúc: 0911092727." />
+  <meta property="og:title" content="Khuakhua Financial Insights | Bản Tin Biến Động Tài Chính" />
+  <meta property="og:description" content="Tổng hợp số liệu, biểu đồ thị trường Việt Nam & Thế giới. Mở đọc trực tiếp không cần tài khoản. Liên hệ Trúc: 0911092727." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .glass-card { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- TOP MACRO TICKER -->
+  <div class="bg-slate-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-3 md:gap-4">
+        <span><strong class="text-emerald-400">Quỹ Trái phiếu:</strong> ~6,8% - 7,6%/năm</span>
+        <span>•</span>
+        <span><strong class="text-sky-400">Thanh khoản linh hoạt:</strong> ~6,0%/năm</span>
+        <span>•</span>
+        <span><strong class="text-amber-400">Liên hệ Chuyên gia:</strong> <a href="tel:0911092727" class="underline hover:text-white">0911092727 (Trúc)</a></span>
+      </div>
+      <div class="text-slate-400 hidden sm:block">Phát triển bởi Khuakhua • Mở đọc không cần tài khoản</div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur text-white shadow-md no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center space-x-2 font-bold text-lg tracking-tight">
+        <span class="bg-emerald-500 text-slate-900 px-2.5 py-0.5 rounded-lg font-extrabold">FIN</span>
+        <span>Khuakhua Insights</span>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+        <a href="#diem-tin" class="hover:text-emerald-400 transition">Điểm tin Vĩ mô</a>
+        <a href="#phan-tich" class="hover:text-emerald-400 transition">Bản tin & Biểu đồ</a>
+        <a href="#cong-cu-tinh" class="hover:text-emerald-400 transition">Tính lãi dự kiến</a>
+        <a href="#lien-he" class="hover:text-emerald-400 transition">Liên hệ Trúc</a>
+        <button id="btnNavAdmin" onclick="handleAdminNavClick()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-semibold px-4 py-1.5 rounded-lg transition">
+          Cổng Chuyên gia
+        </button>
+      </nav>
+
+      <button onclick="toggleMobileMenu()" aria-label="Mở menu" class="md:hidden p-2 rounded-lg hover:bg-slate-800 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-slate-800 px-4 pt-2 pb-4 space-y-2 text-sm border-t border-slate-700">
+      <a href="#diem-tin" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-400">Điểm tin Vĩ mô</a>
+      <a href="#phan-tich" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-400">Bản tin & Biểu đồ</a>
+      <a href="#cong-cu-tinh" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-400">Tính lãi dự kiến</a>
+      <a href="#lien-he" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emerald-400">Liên hệ Trúc (0911092727)</a>
+      <button onclick="toggleMobileMenu(); handleAdminNavClick();" class="w-full text-left py-2 text-emerald-400 font-semibold">
+        Cổng Chuyên gia
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. HERO BANNER -->
+  <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white py-14 md:py-20 px-4">
+    <div class="max-w-5xl mx-auto text-center space-y-5">
+      <span class="inline-block bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold px-3.5 py-1 rounded-full uppercase tracking-wider">
+        Bản tin Chuyên gia • Cập nhật Việt Nam & Thế Giới
+      </span>
+      <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+        Toàn Cảnh Biến Động Tài Chính <br class="hidden md:inline" />
+        <span class="text-emerald-400">Dữ Liệu Thực & Góc Nhìn Phản Biện</span>
+      </h1>
+      <p class="text-slate-300 max-w-2xl mx-auto text-base md:text-lg">
+        Tổng hợp biến động lãi suất, tỷ giá, dòng vốn đầu tư trong nước và quốc tế kèm biểu đồ trực quan. Mở link là đọc ngay, không cần tạo tài khoản.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2 no-print">
+        <a href="#phan-tich" class="bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-bold px-6 py-3 rounded-xl shadow-lg transition">
+          Đọc Bản Tin & Xem Biểu Đồ
+        </a>
+        <button onclick="nativeOrCopyShare()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3 rounded-xl transition">
+          Chia sẻ Link cho bạn bè
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THÔNG TIN NỔI BẬT -->
+  <section id="diem-tin" class="max-w-6xl mx-auto px-4 -mt-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="glass-card p-5 rounded-2xl shadow-md border border-slate-200">
+        <div class="text-xs font-bold text-emerald-600 uppercase">Thị trường Việt Nam</div>
+        <div id="dispHlVnVal" class="text-2xl font-extrabold text-slate-900 mt-1">6,0% - 7,6%/năm</div>
+        <p id="dispHlVnDesc" class="text-sm text-slate-600 mt-1">Quỹ trái phiếu chất lượng cao và tài khoản sinh lời theo ngày duy trì lợi suất thực dương ổn định.</p>
+      </div>
+      <div class="glass-card p-5 rounded-2xl shadow-md border border-slate-200">
+        <div class="text-xs font-bold text-sky-600 uppercase">Kinh tế Thế giới</div>
+        <div id="dispHlGlobalVal" class="text-2xl font-extrabold text-slate-900 mt-1">Thận trọng & Phân hóa</div>
+        <p id="dispHlGlobalDesc" class="text-sm text-slate-600 mt-1">Dòng vốn toàn cầu ưu tiên tài sản có dòng tiền thực, hạn chế đòn bẩy vay nợ chi phí cao.</p>
+      </div>
+      <div class="glass-card p-5 rounded-2xl shadow-md border border-slate-200">
+        <div class="text-xs font-bold text-amber-600 uppercase">Khuyến nghị Trọng tâm</div>
+        <div id="dispHlActionVal" class="text-2xl font-extrabold text-slate-900 mt-1">Xóa Nợ Lãi Cao Trước</div>
+        <p id="dispHlActionDesc" class="text-sm text-slate-600 mt-1">Tận dụng trả góp 0% - 0,5%/tháng để khóa trần lãi suất thẻ, sau đó tích lũy đều vào tài sản cố định.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CỔNG CHUYÊN GIA (MẬT KHẨU: 121284) -->
+  <section id="adminWorkspace" class="hidden max-w-5xl mx-auto px-4 mt-10 no-print space-y-6">
+    <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+      <div>
+        <span class="text-xs font-bold text-emerald-400 uppercase">Không gian làm việc riêng tư của Trúc (0911092727)</span>
+        <h2 class="text-lg font-bold">Hệ Thống Quản Trị Bản Tin & Kiểm Toán Dòng Tiền Khuakhua</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchAdminTab('tabPublish')" id="btnTabPublish" class="bg-emerald-500 text-slate-900 font-bold text-xs px-3.5 py-2 rounded-lg">
+          1. Đăng Bản Tin Công Khai
+        </button>
+        <button onclick="switchAdminTab('tabWealth')" id="btnTabWealth" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs px-3.5 py-2 rounded-lg">
+          2. Kiểm Toán Nợ & Vốn Cá Nhân
+        </button>
+        <button onclick="changeAdminPassword()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-2 rounded-lg">
+          Đổi mật khẩu
+        </button>
+        <button onclick="logoutAdmin()" class="bg-red-600/80 hover:bg-red-600 text-white text-xs px-3 py-2 rounded-lg">
+          Đăng xuất
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: ĐĂNG BẢN TIN CÔNG KHAI -->
+    <div id="tabPublish" class="bg-white border-2 border-emerald-500 rounded-2xl p-6 shadow-xl space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+        <h3 class="text-lg font-bold text-slate-900">Soạn Bản Tin Tài Chính & Tự Động Vẽ Biểu Đồ</h3>
+        <div class="flex items-center gap-2">
+          <button onclick="exportArchiveJSON()" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold px-3 py-1.5 rounded-lg">Sao lưu JSON</button>
+          <label class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
+            Khôi phục JSON
+            <input type="file" accept=".json" onchange="importArchiveJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <form id="publishForm" onsubmit="publishBulletin(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">Tiêu đề thông báo tài chính *</label>
+          <input type="text" id="inputTitle" required placeholder="VD: Cập nhật biến động lãi suất & chiến lược dòng tiền tuần này"
+            class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-emerald-50/50 p-3.5 rounded-xl border border-emerald-200">
+          <div>
+            <label class="block text-xs font-bold text-emerald-800 mb-1">Điểm nhấn Việt Nam</label>
+            <input type="text" id="inHlVnVal" value="6,0% - 7,6%/năm" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs mb-1.5 bg-white" />
+            <input type="text" id="inHlVnDesc" value="Quỹ trái phiếu chất lượng cao và tài khoản sinh lời theo ngày duy trì lợi suất thực dương ổn định." class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-800 mb-1">Điểm nhấn Thế giới</label>
+            <input type="text" id="inHlGlobalVal" value="Thận trọng & Phân hóa" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs mb-1.5 bg-white" />
+            <input type="text" id="inHlGlobalDesc" value="Dòng vốn toàn cầu ưu tiên tài sản có dòng tiền thực, hạn chế đòn bẩy vay nợ chi phí cao." class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-amber-800 mb-1">Khuyến nghị Trọng tâm</label>
+            <input type="text" id="inHlActionVal" value="Xóa Nợ Lãi Cao Trước" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs mb-1.5 bg-white" />
+            <input type="text" id="inHlActionDesc" value="Tận dụng trả góp 0% - 0,5%/tháng để khóa trần lãi suất thẻ, sau đó tích lũy đều vào tài sản cố định." class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1">Nội dung tổng hợp (Tình hình Việt Nam & Thế giới) *</label>
+          <textarea id="inputContent" rows="5" required placeholder="Phân tích chi tiết tình hình kinh tế vĩ mô Việt Nam, thế giới và định hướng phân bổ vốn..."
+            class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1 text-amber-800">Góc nhìn Phản biện & Quản trị Rủi ro (Oxford Red-Team) *</label>
+          <textarea id="inputRiskNote" rows="2" required placeholder="VD: Rủi ro cần lưu ý nếu lạm phát tăng trở lại hoặc sử dụng hạn mức thẻ vượt 50%..."
+            class="w-full border border-amber-300 bg-amber-50/40 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+        </div>
+
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase text-slate-700">Cấu hình Biểu đồ Số liệu Tự động</span>
+            <select id="inputChartType" class="border border-slate-300 rounded-lg px-3 py-1 text-xs font-semibold bg-white">
+              <option value="bar">Biểu đồ Cột (So sánh kênh)</option>
+              <option value="line">Biểu đồ Đường (Xu hướng theo thời gian)</option>
+              <option value="doughnut">Biểu đồ Tròn (Tỷ trọng phân bổ)</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">Tiêu đề biểu đồ</label>
+              <input type="text" id="inputChartTitle" value="So sánh Lợi suất thực tế các kênh (% / năm)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">Các nhãn (cách nhau dấu phẩy)</label>
+              <input type="text" id="inputChartLabels" value="Tiền gửi KKH, Lạm phát, iPower, VCBFFIF, TCBF" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">Số liệu (cách nhau dấu phẩy)</label>
+              <input type="text" id="inputChartValues" value="0.5, 3.8, 6.0, 6.8, 7.6" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow transition">
+          Xuất bản Bản Tin & Chia Sẻ Ngay
+        </button>
+      </form>
+
+      <div class="border-t pt-4">
+        <h4 class="text-sm font-bold text-slate-800 mb-2">Kho Lưu Trữ Bản Tin Đã Đăng</h4>
+        <div id="archiveList" class="space-y-2 text-xs text-slate-600"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: BẢNG ĐIỀU KHIỂN KIỂM TOÁN DÒNG TIỀN & NHẬT KÝ BIẾN ĐỘNG -->
+    <div id="tabWealth" class="hidden bg-white border-2 border-sky-500 rounded-2xl p-6 shadow-xl space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">La Bàn Dòng Tiền & Kiểm Toán 5 Lớp (Dữ liệu riêng tư trên máy bạn)</h3>
+          <p class="text-xs text-slate-500">Không đính kèm vào link công khai • Tự động ghi nhật ký mỗi lần Nhập/Bớt.</p>
+        </div>
+        <span id="wealthStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">
+          ĐANG TÁI CƠ CẤU
+        </span>
+      </div>
+
+      <!-- 4 Chỉ số cốt lõi -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+          <div class="text-xs text-emerald-700 font-semibold">Tài sản sinh lời (TCInvest)</div>
+          <div id="wAssetVal" class="text-lg md:text-xl font-extrabold text-emerald-900 mt-1">117.242.395 đ</div>
+        </div>
+        <div class="bg-red-50 border border-red-200 p-4 rounded-xl">
+          <div class="text-xs text-red-700 font-semibold">Tổng nợ 3 thẻ tín dụng</div>
+          <div id="wDebtVal" class="text-lg md:text-xl font-extrabold text-red-900 mt-1">235.118.174 đ</div>
+        </div>
+        <div class="bg-slate-900 text-white p-4 rounded-xl">
+          <div class="text-xs text-slate-400 font-semibold">Nợ ròng về số 0</div>
+          <div id="wNetVal" class="text-lg md:text-xl font-extrabold text-amber-400 mt-1">-117.875.779 đ</div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 p-4 rounded-xl">
+          <div class="text-xs text-sky-700 font-semibold">Tỷ lệ dùng hạn mức (CUR)</div>
+          <div id="wCurVal" class="text-lg md:text-xl font-extrabold text-sky-900 mt-1">90,50%</div>
+        </div>
+      </div>
+
+      <!-- Bảng Nhập Thêm (+) / Bớt Đi (-) & Bóc tách SMS Ngân hàng -->
+      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase text-slate-700">Cập nhật Biến động Nhanh (Nhập thêm / Bớt đi)</span>
+          <button onclick="undoLastWealthTx()" class="text-xs text-sky-700 hover:underline font-semibold">Hoàn tác giao dịch vừa nhập (Undo)</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <select id="adjType" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="add_asset">(+) Nhập thêm vào iPower / Quỹ</option>
+            <option value="pay_debt">(-) Trả bớt nợ thẻ (từ thu nhập mới)</option>
+            <option value="sweep_pay">(-/+) Rút iPower trả nợ thẻ</option>
+            <option value="sub_asset">(-) Rút chi tiêu từ tài sản lỏng</option>
+            <option value="add_debt">(+) Phát sinh nợ thẻ mới</option>
+          </select>
+          <input type="text" id="adjAmount" placeholder="Số tiền hoặc dán SMS biến động..."
+            oninput="autoExtractAmountFromText(this)"
+            class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+          <input type="text" id="adjNote" placeholder="Ghi chú (VD: Trả thẻ OCB)"
+            class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+          <button onclick="applyWealthAdjustment()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-4 rounded-lg text-sm transition">
+            Cập nhật & Kiểm toán
+          </button>
+        </div>
+      </div>
+
+      <!-- Nhật ký giao dịch gần đây -->
+      <div class="border border-slate-200 rounded-xl p-4">
+        <div class="text-xs font-bold uppercase text-slate-700 mb-2">Nhật ký Biến động Gần đây (Audit Log)</div>
+        <div id="wealthLogList" class="space-y-1.5 text-xs text-slate-600 max-h-40 overflow-y-auto"></div>
+      </div>
+
+      <!-- Kết quả Kiểm toán Tự động & Phản biện Oxford -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+          <div class="font-bold text-slate-900 uppercase">Kết quả Kiểm toán Tiêu chuẩn</div>
+          <ul id="auditChecklist" class="space-y-1.5 text-slate-700"></ul>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
+          <div class="font-bold text-amber-900 uppercase">Hội đồng Phản biện Khó tính (Oxford Red-Team)</div>
+          <ul id="redTeamList" class="space-y-1.5 text-amber-900"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. KHU VỰC HIỂN THỊ BẢN TIN & BIỂU ĐỒ CÔNG KHAI -->
+  <section id="phan-tich" class="max-w-4xl mx-auto px-4 py-12">
+    <article id="printableBulletinCard" class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center space-x-2 text-xs text-emerald-400 font-semibold uppercase">
+          <span>Bản tin Chuyên gia Trúc</span>
+          <span>•</span>
+          <span id="displayDate">Cập nhật hôm nay</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="exportBulletinImage()" class="bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+            Tải Ảnh Gửi Zalo
+          </button>
+          <button onclick="nativeOrCopyShare()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-900 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+            Chia sẻ Link
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 md:p-8 space-y-6">
+        <h2 id="displayTitle" class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-snug">
+          Toàn Cảnh Biến Động Tài Chính Việt Nam & Thế Giới: Chiến Lược Bảo Toàn Vốn & Tối Ưu Lợi Suất
+        </h2>
+
+        <div id="displayContent" class="text-slate-700 leading-relaxed space-y-4 whitespace-pre-line text-base">
+1. Diễn biến Kinh tế & Tài chính Thế giới:
+Các ngân hàng trung ương lớn duy trì chính sách tiền tệ thận trọng trước các biến số lạm phát và địa chính trị. Dòng tiền đầu tư toàn cầu có xu hướng dịch chuyển khỏi các tài sản đầu cơ biến động mạnh sang các công cụ tạo dòng tiền cố định và thanh khoản cao.
+
+2. Tình hình Thị trường Tài chính Việt Nam:
+Mặt bằng lãi suất huy động và tỷ giá trong nước được điều hành ổn định. Các quỹ mở trái phiếu uy tín (như TCBF, VCBFFIF) cùng công cụ tối ưu tiền chờ linh hoạt theo ngày (iPower) tiếp tục duy trì tỷ suất sinh lời thực dương vượt lạm phát, phù hợp cho mục tiêu tích lũy an toàn.
+
+3. Khuyến nghị Hành động Thực tế:
+- Khóa trần lãi suất các khoản nợ tiêu dùng bằng hình thức chuyển đổi trả góp ưu đãi (0% - 0,5%/tháng), tuyệt đối tránh để phát sinh lãi thả nổi thẻ tín dụng.
+- Giữ quỹ dự phòng thanh khoản tương đương 30% tổng vốn lỏng tại iPower, phần còn lại phân bổ đều vào quỹ trái phiếu để tối ưu lãi kép.
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 md:p-6">
+          <h3 id="displayChartTitle" class="text-sm font-bold text-slate-700 uppercase tracking-wide mb-4 text-center">
+            So sánh Lợi suất thực tế các kênh (% / năm)
+          </h3>
+          <div class="relative h-64 md:h-80 w-full">
+            <canvas id="financeChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl">
+          <div class="text-xs font-extrabold text-amber-800 uppercase tracking-wide mb-1">
+            Góc Nhìn Phản Biện & Điểm Mù Cần Lưu Ý (Quản Trị Rủi Ro)
+          </div>
+          <p id="displayRiskNote" class="text-sm text-amber-900 leading-relaxed">
+            Lợi suất quỹ trái phiếu (6,8% - 7,6%/năm) chỉ đạt hiệu quả tối ưu khi nắm giữ qua mốc miễn/giảm phí bán (thường từ 6 đến 12 tháng). Nếu rút vốn trước hạn, phí bán lại 1% có thể làm giảm đáng kể phần lãi tích lũy ngắn hạn.
+          </p>
+        </div>
+
+        <!-- Thẻ Định Danh Chuyên Gia & Liên Hệ Trực Tiếp -->
+        <div class="bg-slate-900 text-white rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Chuyên gia Phụ trách Bản tin</div>
+            <div class="text-lg font-extrabold mt-0.5">Trúc — Hotline / Zalo: 0911 092 727</div>
+            <div class="text-xs text-slate-400 mt-1">Người viết phần mềm: <strong class="text-slate-200">Khuakhua</strong> • Hệ thống Hoạch định Tài chính Cá nhân</div>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <a href="tel:0911092727" class="bg-emerald-500 hover:bg-emerald-600 text-slate-900 text-xs font-bold px-4 py-2.5 rounded-lg transition">
+              Gọi trực tiếp
+            </a>
+            <a href="https://zalo.me/0911092727" target="_blank" rel="noopener noreferrer" class="bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition">
+              Nhắn Zalo Trúc
+            </a>
+          </div>
+        </div>
+
+        <div id="copyToast" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-800 px-4 py-3 rounded-xl text-sm font-medium text-center">
+          Đã sao chép đường dẫn bản tin! Bạn có thể dán gửi ngay qua Zalo/Telegram để bạn bè mở đọc trực tiếp mà không cần đăng nhập.
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CÔNG CỤ TƯƠNG TÁC CHO ĐỘC GIẢ -->
+  <section id="cong-cu-tinh" class="max-w-4xl mx-auto px-4 pb-12 no-print">
+    <div class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-6">
+        <div>
+          <span class="text-xs font-bold text-emerald-400 uppercase">Tiện ích dành cho bạn đọc</span>
+          <h3 class="text-xl font-bold mt-1">Mô Phỏng Dòng Tiền Thụ Động Cá Nhân</h3>
+        </div>
+        <span class="text-xs text-slate-400">Kéo thanh trượt để ước tính tiền lời hàng tháng từ số vốn nhàn rỗi của bạn</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span>Số vốn nhàn rỗi dự kiến:</span>
+              <strong id="simCapitalLabel" class="text-emerald-400">100.000.000 VNĐ</strong>
+            </div>
+            <input type="range" id="simCapitalRange" min="10000000" max="2000000000" step="10000000" value="100000000"
+              oninput="updateSimulator()" class="w-full accent-emerald-500 cursor-pointer" />
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span>Lợi suất kỳ vọng (%/năm):</span>
+              <strong id="simRateLabel" class="text-sky-400">7,0%/năm</strong>
+            </div>
+            <input type="range" id="simRateRange" min="4.0" max="12.0" step="0.2" value="7.0"
+              oninput="updateSimulator()" class="w-full accent-sky-400 cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-5 grid grid-cols-2 gap-4 text-center">
+          <div>
+            <div class="text-xs text-slate-400">Tiền lời ước tính / tháng</div>
+            <div id="simMonthlyOut" class="text-xl md:text-2xl font-extrabold text-emerald-400 mt-1">583.333 đ</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Tiền lời ước tính / năm</div>
+            <div id="simYearlyOut" class="text-xl md:text-2xl font-extrabold text-white mt-1">7.000.000 đ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. KÊU GỌI HÀNH ĐỘNG & LIÊN HỆ -->
+  <footer id="lien-he" class="bg-slate-900 text-slate-300 py-12 px-4 mt-10">
+    <div class="max-w-4xl mx-auto text-center space-y-4">
+      <h2 class="text-2xl font-bold text-white">Kết Nối & Nhận Tư Vấn Hoạch Định Tài Chính</h2>
+      <p class="text-sm text-slate-400 max-w-xl mx-auto">
+        Phụ trách chuyên môn: <strong class="text-white">Trúc</strong> • Điện thoại / Zalo: <a href="tel:0911092727" class="text-emerald-400 font-bold hover:underline">0911092727</a>
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2 no-print">
+        <a href="tel:0911092727" class="bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-bold px-6 py-3 rounded-xl transition">
+          Gọi ngay: 0911 092 727
+        </a>
+        <a href="https://zalo.me/0911092727" target="_blank" rel="noopener noreferrer" class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-6 py-3 rounded-xl transition">
+          Chat Zalo với Trúc
+        </a>
+        <button onclick="nativeOrCopyShare()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3 rounded-xl transition">
+          Chia sẻ Link Trang
+        </button>
+      </div>
+      <div class="border-t border-slate-800 pt-6 mt-8 text-xs text-slate-500 space-y-2">
+        <div>Người viết phần mềm: <strong class="text-slate-300">Khuakhua</strong> • Liên hệ chuyên gia: <strong class="text-slate-300">0911092727 (Trúc)</strong></div>
+        <div class="max-w-2xl mx-auto text-[11px] text-slate-500">
+          Lưu ý: Các số liệu và mô phỏng trên trang nhằm mục đích tham khảo giáo dục và quản trị tài chính cá nhân, không cấu thành cam kết lợi nhuận cố định.
+        </div>
+        <div>© 2026 Khuakhua Financial Insights • MIT License • Kiến trúc chuẩn hóa tại <code>docs/kien-truc.md</code></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL ĐĂNG NHẬP CHUYÊN GIA -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-bold text-slate-900">Xác thực Chuyên gia (Trúc)</h3>
+        <button onclick="toggleAdminModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">Nhập mật khẩu quản trị để mở khóa Cổng đăng bản tin và Bảng kiểm toán dòng tiền cá nhân.</p>
+      <input type="password" id="adminPasswordInput" placeholder="Nhập mật khẩu quản trị"
+        onkeydown="if(event.key==='Enter') verifyAdmin()"
+        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-500" />
+      <p id="loginError" class="hidden text-xs text-red-600 font-medium">Mật khẩu không chính xác. Vui lòng kiểm tra lại.</p>
+      <button onclick="verifyAdmin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl transition">
+        Mở khóa Hệ Thống
+      </button>
+    </div>
+  </div>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    const STORAGE_HASH_KEY = "khuakhua_admin_hash_v3";
+    const STORAGE_ARCHIVE_KEY = "khuakhua_bulletin_archive_v3";
+    const STORAGE_WEALTH_KEY = "khuakhua_private_wealth_v3_1";
+    let chartInstance = null;
+
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    (async () => {
+      if (!localStorage.getItem(STORAGE_HASH_KEY)) {
+        const initHash = await sha256("121284");
+        localStorage.setItem(STORAGE_HASH_KEY, initHash);
+      }
+    })();
+
+    let currentPost = {
+      title: document.getElementById("displayTitle").innerText.trim(),
+      content: document.getElementById("displayContent").innerText.trim(),
+      riskNote: document.getElementById("displayRiskNote").innerText.trim(),
+      date: new Date().toLocaleDateString("vi-VN"),
+      hlVnVal: "6,0% - 7,6%/năm",
+      hlVnDesc: "Quỹ trái phiếu chất lượng cao và tài khoản sinh lời theo ngày duy trì lợi suất thực dương ổn định.",
+      hlGlobalVal: "Thận trọng & Phân hóa",
+      hlGlobalDesc: "Dòng vốn toàn cầu ưu tiên tài sản có dòng tiền thực, hạn chế đòn bẩy vay nợ chi phí cao.",
+      hlActionVal: "Xóa Nợ Lãi Cao Trước",
+      hlActionDesc: "Tận dụng trả góp 0% - 0,5%/tháng để khóa trần lãi suất thẻ, sau đó tích lũy đều vào tài sản cố định.",
+      chartType: "bar",
+      chartTitle: "So sánh Lợi suất thực tế các kênh (% / năm)",
+      labels: ["Tiền gửi KKH", "Lạm phát", "iPower", "VCBFFIF", "TCBF"],
+      values: [0.5, 3.8, 6.0, 6.8, 7.6]
+    };
+
+    let wealthState = JSON.parse(localStorage.getItem(STORAGE_WEALTH_KEY) || "null") || {
+      assets: 117242395,
+      debt: 235118174,
+      totalLimit: 259790000,
+      logs: []
+    };
+
+    function renderChart(type, title, labels, values) {
+      document.getElementById("displayChartTitle").innerText = title;
+      const ctx = document.getElementById("financeChart").getContext("2d");
+      if (chartInstance) chartInstance.destroy();
+
+      const colors = ["#94a3b8", "#f59e0b", "#0ea5e9", "#3b82f6", "#10b981", "#6366f1"];
+      chartInstance = new Chart(ctx, {
+        type: type || "bar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "Chỉ số (%)",
+            data: values,
+            backgroundColor: type === "line" ? "rgba(16, 185, 129, 0.2)" : colors,
+            borderColor: type === "line" ? "#10b981" : "#ffffff",
+            borderWidth: type === "line" ? 3 : 1,
+            fill: type === "line",
+            tension: 0.35,
+            borderRadius: type === "bar" ? 8 : 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: type === "doughnut", position: "bottom" } },
+          scales: type === "doughnut" ? {} : { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    function applyPostToUI(post) {
+      document.getElementById("displayTitle").innerText = post.title;
+      document.getElementById("displayContent").innerText = post.content;
+      document.getElementById("displayRiskNote").innerText = post.riskNote || "";
+      document.getElementById("displayDate").innerText = "Cập nhật: " + post.date;
+      if (post.hlVnVal) document.getElementById("dispHlVnVal").innerText = post.hlVnVal;
+      if (post.hlVnDesc) document.getElementById("dispHlVnDesc").innerText = post.hlVnDesc;
+      if (post.hlGlobalVal) document.getElementById("dispHlGlobalVal").innerText = post.hlGlobalVal;
+      if (post.hlGlobalDesc) document.getElementById("dispHlGlobalDesc").innerText = post.hlGlobalDesc;
+      if (post.hlActionVal) document.getElementById("dispHlActionVal").innerText = post.hlActionVal;
+      if (post.hlActionDesc) document.getElementById("dispHlActionDesc").innerText = post.hlActionDesc;
+      renderChart(post.chartType, post.chartTitle, post.labels, post.values);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const compressed = params.get("d");
+      if (compressed && typeof LZString !== "undefined") {
+        try {
+          const decompressed = LZString.decompressFromEncodedURIComponent(compressed);
+          if (decompressed) currentPost = JSON.parse(decompressed);
+        } catch (e) {}
+      }
+      applyPostToUI(currentPost);
+      updateSimulator();
+      renderWealthDashboard();
+
+      if (sessionStorage.getItem("khuakhua_logged_in") === "true") {
+        unlockAdminUI();
+      }
+    });
+
+    function toggleMobileMenu() { document.getElementById("mobileMenu").classList.toggle("hidden"); }
+
+    function handleAdminNavClick() {
+      if (sessionStorage.getItem("khuakhua_logged_in") === "true") {
+        document.getElementById("adminWorkspace").scrollIntoView();
+      } else {
+        toggleAdminModal();
+      }
+    }
+
+    function toggleAdminModal() {
+      document.getElementById("loginModal").classList.toggle("hidden");
+      document.getElementById("loginError").classList.add("hidden");
+    }
+
+    async function verifyAdmin() {
+      const pass = document.getElementById("adminPasswordInput").value;
+      const enteredHash = await sha256(pass);
+      const savedHash = localStorage.getItem(STORAGE_HASH_KEY);
+
+      if (enteredHash === savedHash) {
+        sessionStorage.setItem("khuakhua_logged_in", "true");
+        document.getElementById("adminPasswordInput").value = "";
+        toggleAdminModal();
+        unlockAdminUI();
+        document.getElementById("adminWorkspace").scrollIntoView();
+      } else {
+        document.getElementById("loginError").classList.remove("hidden");
+      }
+    }
+
+    function unlockAdminUI() {
+      document.getElementById("adminWorkspace").classList.remove("hidden");
+      document.getElementById("btnNavAdmin").innerText = "Không gian Chuyên gia";
+      renderArchiveList();
+      renderWealthDashboard();
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem("khuakhua_logged_in");
+      document.getElementById("adminWorkspace").classList.add("hidden");
+      document.getElementById("btnNavAdmin").innerText = "Cổng Chuyên gia";
+    }
+
+    function switchAdminTab(tabId) {
+      document.getElementById("tabPublish").classList.toggle("hidden", tabId !== "tabPublish");
+      document.getElementById("tabWealth").classList.toggle("hidden", tabId !== "tabWealth");
+      document.getElementById("btnTabPublish").className = tabId === "tabPublish"
+        ? "bg-emerald-500 text-slate-900 font-bold text-xs px-3.5 py-2 rounded-lg"
+        : "bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs px-3.5 py-2 rounded-lg";
+      document.getElementById("btnTabWealth").className = tabId === "tabWealth"
+        ? "bg-sky-500 text-slate-900 font-bold text-xs px-3.5 py-2 rounded-lg"
+        : "bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs px-3.5 py-2 rounded-lg";
+    }
+
+    async function changeAdminPassword() {
+      const newPass = prompt("Nhập mật khẩu quản trị mới (tối thiểu 6 ký tự):");
+      if (newPass && newPass.trim().length >= 6) {
+        const newHash = await sha256(newPass.trim());
+        localStorage.setItem(STORAGE_HASH_KEY, newHash);
+        alert("Đã cập nhật mật khẩu mới an toàn!");
+      } else if (newPass !== null) {
+        alert("Mật khẩu phải có ít nhất 6 ký tự.");
+      }
+    }
+
+    function publishBulletin(event) {
+      event.preventDefault();
+      currentPost = {
+        title: document.getElementById("inputTitle").value.trim(),
+        content: document.getElementById("inputContent").value.trim(),
+        riskNote: document.getElementById("inputRiskNote").value.trim(),
+        date: new Date().toLocaleDateString("vi-VN") + " " + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }),
+        hlVnVal: document.getElementById("inHlVnVal").value.trim(),
+        hlVnDesc: document.getElementById("inHlVnDesc").value.trim(),
+        hlGlobalVal: document.getElementById("inHlGlobalVal").value.trim(),
+        hlGlobalDesc: document.getElementById("inHlGlobalDesc").value.trim(),
+        hlActionVal: document.getElementById("inHlActionVal").value.trim(),
+        hlActionDesc: document.getElementById("inHlActionDesc").value.trim(),
+        chartType: document.getElementById("inputChartType").value,
+        chartTitle: document.getElementById("inputChartTitle").value.trim(),
+        labels: document.getElementById("inputChartLabels").value.split(",").map(s => s.trim()).filter(Boolean),
+        values: document.getElementById("inputChartValues").value.split(",").map(n => parseFloat(n.trim()) || 0)
+      };
+
+      const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(currentPost));
+      const shareUrl = window.location.origin + window.location.pathname + "?d=" + compressed;
+      window.history.pushState({ path: shareUrl }, "", shareUrl);
+
+      saveToArchive(currentPost, shareUrl);
+      applyPostToUI(currentPost);
+      nativeOrCopyShare();
+      document.getElementById("phan-tich").scrollIntoView();
+    }
+
+    function saveToArchive(post, url) {
+      let archive = JSON.parse(localStorage.getItem(STORAGE_ARCHIVE_KEY) || "[]");
+      archive.unshift({ title: post.title, date: post.date, url: url });
+      if (archive.length > 30) archive = archive.slice(0, 30);
+      localStorage.setItem(STORAGE_ARCHIVE_KEY, JSON.stringify(archive));
+      renderArchiveList();
+    }
+
+    function renderArchiveList() {
+      const container = document.getElementById("archiveList");
+      const archive = JSON.parse(localStorage.getItem(STORAGE_ARCHIVE_KEY) || "[]");
+      if (archive.length === 0) {
+        container.innerHTML = '<p class="italic text-slate-400">Chưa có bản tin mới nào được lưu trên trình duyệt này.</p>';
+        return;
+      }
+      container.innerHTML = archive.map(item => `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+          <div><span class="font-semibold text-slate-800">${item.title}</span> <span class="text-slate-400">(${item.date})</span></div>
+          <a href="${item.url}" class="text-emerald-600 hover:underline font-semibold">Mở lại link</a>
+        </div>
+      `).join("");
+    }
+
+    function exportBulletinImage() {
+      const card = document.getElementById("printableBulletinCard");
+      html2canvas(card, { scale: 2, useCORS: true }).then(canvas => {
+        const link = document.createElement("a");
+        link.download = "ban-tin-tai-chinh-truc-" + new Date().toISOString().slice(0, 10) + ".png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+
+    function autoExtractAmountFromText(inputEl) {
+      const raw = inputEl.value;
+      if (/[a-zA-Z]/.test(raw)) {
+        const match = raw.match(/([0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]{5,})/);
+        if (match) {
+          inputEl.value = match[0].replace(/[.,]/g, "");
+        }
+      }
+    }
+
+    function applyWealthAdjustment() {
+      const type = document.getElementById("adjType").value;
+      const cleanStr = document.getElementById("adjAmount").value.replace(/[.,\s]/g, "");
+      const amt = parseFloat(cleanStr);
+      const note = document.getElementById("adjNote").value.trim() || "Cập nhật nhanh";
+      if (!amt || amt <= 0) return alert("Vui lòng nhập số tiền hợp lệ lớn hơn 0.");
+
+      const prevSnapshot = { assets: wealthState.assets, debt: wealthState.debt };
+      let label = "";
+
+      if (type === "add_asset") { wealthState.assets += amt; label = "(+) Nạp vốn"; }
+      if (type === "sub_asset") { wealthState.assets = Math.max(0, wealthState.assets - amt); label = "(-) Rút chi tiêu"; }
+      if (type === "pay_debt") { wealthState.debt = Math.max(0, wealthState.debt - amt); label = "(-) Trả nợ thẻ"; }
+      if (type === "add_debt") { wealthState.debt += amt; label = "(+) Quẹt thẻ mới"; }
+      if (type === "sweep_pay") {
+        wealthState.assets = Math.max(0, wealthState.assets - amt);
+        wealthState.debt = Math.max(0, wealthState.debt - amt);
+        label = "(-/+) Xoay vòng iPower trả thẻ";
+      }
+
+      wealthState.logs.unshift({
+        time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) + " " + new Date().toLocaleDateString("vi-VN"),
+        label,
+        amount: amt,
+        note,
+        prev: prevSnapshot
+      });
+      if (wealthState.logs.length > 30) wealthState.logs = wealthState.logs.slice(0, 30);
+
+      localStorage.setItem(STORAGE_WEALTH_KEY, JSON.stringify(wealthState));
+      document.getElementById("adjAmount").value = "";
+      document.getElementById("adjNote").value = "";
+      renderWealthDashboard();
+    }
+
+    function undoLastWealthTx() {
+      if (!wealthState.logs || wealthState.logs.length === 0) return alert("Không có giao dịch nào để hoàn tác.");
+      const last = wealthState.logs.shift();
+      if (last && last.prev) {
+        wealthState.assets = last.prev.assets;
+        wealthState.debt = last.prev.debt;
+        localStorage.setItem(STORAGE_WEALTH_KEY, JSON.stringify(wealthState));
+        renderWealthDashboard();
+      }
+    }
+
+    function renderWealthDashboard() {
+      const net = wealthState.assets - wealthState.debt;
+      const cur = (wealthState.debt / wealthState.totalLimit) * 100;
+
+      document.getElementById("wAssetVal").innerText = Math.round(wealthState.assets).toLocaleString("vi-VN") + " đ";
+      document.getElementById("wDebtVal").innerText = Math.round(wealthState.debt).toLocaleString("vi-VN") + " đ";
+      document.getElementById("wNetVal").innerText = (net >= 0 ? "+" : "") + Math.round(net).toLocaleString("vi-VN") + " đ";
+      document.getElementById("wCurVal").innerText = cur.toFixed(2).replace(".", ",") + "%";
+
+      const badge = document.getElementById("wealthStatusBadge");
+      if (net >= 0 && cur < 30) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800";
+        badge.innerText = "XANH • ĐẠT TỰ DO NỢ";
+      } else if (cur > 70) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800";
+        badge.innerText = "VÀNG • ĐANG TÁI CƠ CẤU HẠN MỨC CAO";
+      } else {
+        badge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800";
+        badge.innerText = "ĐANG GIẢM NỢ AN TOÀN";
+      }
+
+      const logBox = document.getElementById("wealthLogList");
+      if (!wealthState.logs || wealthState.logs.length === 0) {
+        logBox.innerHTML = '<p class="italic text-slate-400">Chưa có giao dịch điều chỉnh nào được ghi nhận.</p>';
+      } else {
+        logBox.innerHTML = wealthState.logs.map(l => `
+          <div class="flex justify-between items-center bg-slate-50 px-2.5 py-1.5 rounded border border-slate-200">
+            <span><strong>${l.label}:</strong> ${Math.round(l.amount).toLocaleString("vi-VN")} đ <em>(${l.note})</em></span>
+            <span class="text-slate-400">${l.time}</span>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("auditChecklist").innerHTML = `
+        <li>• <strong>Tỷ lệ dùng hạn mức (CUR):</strong> ${cur.toFixed(1)}% ${cur > 50 ? "(Cần hạ xuống dưới 50% để tối ưu điểm tín dụng)" : "(Đạt chuẩn an toàn)"}</li>
+        <li>• <strong>Lãi thụ động ước tính từ vốn lỏng:</strong> ~${Math.round(wealthState.assets * 0.062 / 12).toLocaleString("vi-VN")} đ/tháng</li>
+        <li>• <strong>Khoảng cách tới điểm hòa vốn (Nợ = Tài sản):</strong> ${net >= 0 ? "Đã vượt qua điểm hòa vốn!" : Math.round(Math.abs(net)).toLocaleString("vi-VN") + " đ"}</li>
+      `;
+
+      document.getElementById("redTeamList").innerHTML = `
+        <li>1. <strong>Bẫy quẹt lại sau trả góp:</strong> Đã khóa chi tiêu mới trên cả 3 thẻ chưa?</li>
+        <li>2. <strong>Kỷ luật ngày sao kê:</strong> Đã đặt lịch nhắc thanh toán trước hạn 2 ngày để không mất phí phạt 4%-6%?</li>
+        <li>3. <strong>Đòn bẩy thu nhập chính:</strong> Tập trung tăng dòng tiền kinh doanh nạp thêm mỗi tháng thay vì chỉ soi chênh lệch 0,5% lãi suất.</li>
+      `;
+    }
+
+    function exportArchiveJSON() {
+      const payload = {
+        archive: JSON.parse(localStorage.getItem(STORAGE_ARCHIVE_KEY) || "[]"),
+        wealth: wealthState
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "khuakhua-full-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importArchiveJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.archive) localStorage.setItem(STORAGE_ARCHIVE_KEY, JSON.stringify(parsed.archive));
+          if (parsed.wealth) {
+            wealthState = parsed.wealth;
+            localStorage.setItem(STORAGE_WEALTH_KEY, JSON.stringify(wealthState));
+          }
+          renderArchiveList();
+          renderWealthDashboard();
+          alert("Đã khôi phục toàn bộ dữ liệu thành công!");
+        } catch (err) { alert("File JSON không hợp lệ."); }
+      };
+      reader.readAsText(file);
+    }
+
+    function nativeOrCopyShare() {
+      const shareData = {
+        title: currentPost.title,
+        text: currentPost.title + " — Chuyên gia Trúc (0911092727)",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => copyShareLink());
+      } else {
+        copyShareLink();
+      }
+    }
+
+    function copyShareLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const toast = document.getElementById("copyToast");
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 5000);
+      });
+    }
+
+    function updateSimulator() {
+      const capital = parseFloat(document.getElementById("simCapitalRange").value);
+      const rate = parseFloat(document.getElementById("simRateRange").value);
+      const yearly = capital * (rate / 100);
+      const monthly = yearly / 12;
+
+      document.getElementById("simCapitalLabel").innerText = capital.toLocaleString("vi-VN") + " VNĐ";
+      document.getElementById("simRateLabel").innerText = rate.toFixed(1).replace(".", ",") + "%/năm";
+      document.getElementById("simMonthlyOut").innerText = Math.round(monthly).toLocaleString("vi-VN") + " đ";
+      document.getElementById("simYearlyOut").innerText = Math.round(yearly).toLocaleString("vi-VN") + " đ";
+    }
+  </script>
+</body>
+</html>

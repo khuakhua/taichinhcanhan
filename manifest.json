@@ -1,0 +1,16 @@
+{
+  "name": "Khuakhua Financial Insights",
+  "short_name": "Khuakhua Fin",
+  "description": "Bản tin biến động tài chính Việt Nam & Thế giới và Hoạch định dòng tiền cá nhân.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2830/2830284.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
